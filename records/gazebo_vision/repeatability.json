@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "measurement": "visible_surface_representative_point",
+  "measurement_note": "Visible surface representative point; not object centre or grasp pose. Keep arm, camera and target stationary for repeatability checks.",
+  "source": "sim",
+  "label": "cube_40mm_center",
+  "frame": "base",
+  "frame_id": "base_link",
+  "topic": "/piperx/target_base",
+  "use_sim_time": true,
+  "started_utc": "2026-10-18T05:50:57.188484+00:00",
+  "finished_utc": "2026-10-18T05:51:01.139591+00:00",
+  "duration_wall_s": 3.951114082999993,
+  "requested_samples": 5,
+  "accepted_samples": 5,
+  "complete": true,
+  "stop_reason": "complete",
+  "max_timestamp_offset_s": 0.5,
+  "rejected_messages": {},
+  "expected_xyz_m": null,
+  "statistics": {
+    "mean_xyz_m": [
+      0.3041756606228365,
+      -0.0020746098615516484,
+      0.040340905979801056
+    ],
+    "std_xyz_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "std_definition": "population, ddof=0",
+    "max_distance_from_mean_m": 0.0
+  },
+  "samples": [
+    {
+      "stamp": {
+        "sec": 10,
+        "nanosec": 957000000
+      },
+      "received_clock_ns": 11100000000,
+      "timestamp_offset_s": 0.14300000000000002,
+      "xyz_m": [
+        0.3041756606228365,
+        -0.0020746098615516484,
+        0.040340905979801056
+      ]
+    },
+    {
+      "stamp": {
+        "sec": 11,
+        "nanosec": 558000000
+      },
+      "received_clock_ns": 11600000000,
+      "timestamp_offset_s": 0.042,
+      "xyz_m": [
+        0.3041756606228365,
+        -0.0020746098615516484,
+        0.040340905979801056
+      ]
+    },
+    {
+      "stamp": {
+        "sec": 12,
+        "nanosec": 223000000
+      },
+      "received_clock_ns": 12300000000,
+      "timestamp_offset_s": 0.077,
+      "xyz_m": [
+        0.3041756606228365,
+        -0.0020746098615516484,
+        0.040340905979801056
+      ]
+    },
+    {
+      "stamp": {
+        "sec": 13,
+        "nanosec": 223000000
+      },
+      "received_clock_ns": 13300000000,
+      "timestamp_offset_s": 0.077,
+      "xyz_m": [
+        0.3041756606228365,
+        -0.0020746098615516484,
+        0.040340905979801056
+      ]
+    },
+    {
+      "stamp": {
+        "sec": 14,
+        "nanosec": 357000000
+      },
+      "received_clock_ns": 14400000000,
+      "timestamp_offset_s": 0.043000000000000003,
+      "xyz_m": [
+        0.3041756606228365,
+        -0.0020746098615516484,
+        0.040340905979801056
+      ]
+    }
+  ]
+}

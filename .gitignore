@@ -1,0 +1,54 @@
+# ROS 2 build products and local work
+/build/
+/install/
+/log/
+/.path_migration_backup/
+/PIPERX/
+/tmp/
+/sdk/
+
+# Local Isaac Sim runtimes, downloads, caches and the demo virtual environment.
+/.isaac-bootstrap/
+/.isaac-cache/
+/.isaac-python/
+/.isaac-venv/
+/.demo-venv/
+/.graspnet-venv/
+
+# Third-party source and nested Git repositories are restored separately.
+# Keep the small provenance manifests and accompanying license/readmes.
+/third_party/*
+!/third_party/GraspGen/
+!/third_party/agx_arm_sim/
+/third_party/GraspGen/*
+!/third_party/GraspGen/SOURCE_MANIFEST.json
+!/third_party/GraspGen/LICENSE
+!/third_party/GraspGen/README.md
+/third_party/agx_arm_sim/*
+!/third_party/agx_arm_sim/SOURCE_MANIFEST.json
+!/third_party/agx_arm_sim/README.md
+
+# AgileX is fetched at a pinned revision from upstream; keep its nested Git
+# checkout out of this repository and apply the patches listed in README.md.
+/src/agx_arm_ros/
+/src/pyAgxArm/
+
+# Keep the current Piper simulation evidence, but not incidental screen captures.
+/records/*
+!/records/gazebo_piper_handeye/
+!/records/gazebo_vision/
+/calibration/samples_old/
+
+# Share the printable board, not generated archives.
+/output/*
+!/output/pdf/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local real-camera images: keep numerical hand-eye samples without photographs.
+/calibration/samples_recal_*/*_color.png
+/calibration/samples_recal_*/*_detected.jpg
+upstream.repos/

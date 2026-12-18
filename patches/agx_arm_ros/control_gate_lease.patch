@@ -1,0 +1,47 @@
+diff --git a/src/agx_arm_ctrl/agx_arm_ctrl/agx_arm_ctrl_single_node.py b/src/agx_arm_ctrl/agx_arm_ctrl/agx_arm_ctrl_single_node.py
+index 60302ca..0c1044a 100644
+--- a/src/agx_arm_ctrl/agx_arm_ctrl/agx_arm_ctrl_single_node.py
++++ b/src/agx_arm_ctrl/agx_arm_ctrl/agx_arm_ctrl_single_node.py
+@@ -121,6 +121,9 @@ class AgxArmRosNode(Node):
+         self.declare_parameter("tcp_offset", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+         self.declare_parameter("gripper_default_effort", 1.0)
+         self.declare_parameter("control_enabled", True)
++        # Optional fail-closed lease used by the guarded Piper control path.
++        # Zero preserves upstream behavior for callers that do not use it.
++        self.declare_parameter("control_gate_lease_s", 0.0)
+
+     def _load_parameters(self):
+         self.can_port = self.get_parameter("can_port").value
+@@ -136,6 +139,12 @@ class AgxArmRosNode(Node):
+         self.tcp_offset = self.get_parameter("tcp_offset").value
+         self.gripper_default_effort = self.get_parameter("gripper_default_effort").value
+         self.control_enabled = self.get_parameter("control_enabled").value
++        self.control_gate_lease_s = float(self.get_parameter("control_gate_lease_s").value)
++        if not math.isfinite(self.control_gate_lease_s) or self.control_gate_lease_s < 0:
++            raise ValueError('control_gate_lease_s must be finite and non-negative')
++        self._control_gate_deadline = 0.0
++        if self.control_gate_lease_s > 0:
++            self.control_enabled = False
+
+         if self.arm_type not in ArmModel.__dict__.values():
+             self.get_logger().error(
+@@ -413,6 +422,10 @@ class AgxArmRosNode(Node):
+         return True
+
+     def _check_can_control(self) -> bool:
++        if (self.control_gate_lease_s > 0 and self.control_enabled
++                and time.monotonic() >= self._control_gate_deadline):
++            self.control_enabled = False
++            self.get_logger().warn('External control gate lease expired; commands blocked')
+         if not self.control_ready:
+             # Startup warm-up: ignore incoming control commands until a valid
+             # joint state stream is available.
+@@ -1053,6 +1066,8 @@ class AgxArmRosNode(Node):
+
+     def _control_gate_callback(self, request, response):
+         self.control_enabled = request.data
++        self._control_gate_deadline = (time.monotonic() + self.control_gate_lease_s
++                                       if request.data and self.control_gate_lease_s > 0 else 0.0)
+         self._control_gate_block_logged = False
+         state = "opened" if request.data else "closed"
+         response.success = True
